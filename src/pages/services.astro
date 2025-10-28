@@ -1,0 +1,198 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const services = [
+  {
+    id: 'construction',
+    title: 'خدمات البناء',
+    icon: '🏗️',
+    description: 'نقدم خدمات بناء متكاملة للمباني السكنية والتجارية بأعلى معايير الجودة',
+    features: [
+      'بناء الفلل والقصور',
+      'بناء المباني التجارية',
+      'بناء المجمعات السكنية',
+      'الإشراف الهندسي الكامل'
+    ]
+  },
+  {
+    id: 'maintenance',
+    title: 'الصيانة العامة',
+    icon: '🔧',
+    description: 'صيانة دورية وطارئة لجميع أنواع المباني والمنشآت',
+    features: [
+      'صيانة السباكة والكهرباء',
+      'صيانة التكييف والتبريد',
+      'صيانة الأسطح والعوازل',
+      'الصيانة الوقائية'
+    ]
+  },
+  {
+    id: 'renovation',
+    title: 'الترميم والتجديد',
+    icon: '🏠',
+    description: 'إعادة الحياة للمباني القديمة وتحديثها بأحدث التصاميم',
+    features: [
+      'ترميم المباني القديمة',
+      'تجديد الواجهات',
+      'إعادة التصميم الداخلي',
+      'معالجة التشققات والرطوبة'
+    ]
+  },
+  {
+    id: 'finishing',
+    title: 'التشطيبات',
+    icon: '🎨',
+    description: 'تشطيبات فاخرة بأعلى معايير الجودة والذوق الرفيع',
+    features: [
+      'الدهانات والديكورات',
+      'تركيب الأرضيات والسيراميك',
+      'النجارة والأعمال الخشبية',
+      'الجبس والديكورات الجصية'
+    ]
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "خدمات الصيانة والبناء",
+  "provider": {
+    "@type": "Organization",
+    "name": "خدمات الصيانة والبناء"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Saudi Arabia"
+  }
+};
+---
+
+<Layout 
+  title="خدماتنا" 
+  description="نقدم مجموعة شاملة من خدمات البناء والصيانة والترميم والتشطيبات بأعلى معايير الجودة والاحترافية"
+  keywords="خدمات بناء, صيانة مباني, ترميم منازل, تشطيبات فاخرة, مقاولات عامة"
+  schema={schema}
+>
+  <Header />
+  
+  <!-- Page Header -->
+  <section class="bg-gradient-to-br from-blue-700 to-blue-900 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">خدماتنا المتميزة</h1>
+      <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+        نقدم حلولاً متكاملة لجميع احتياجاتك في البناء والصيانة بخبرة تمتد لأكثر من 15 عاماً
+      </p>
+    </div>
+  </section>
+  
+  <!-- Services Details -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="space-y-16">
+        {services.map((service, index) => (
+          <div id={service.id} class={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8 items-center`}>
+            <div class="flex-1">
+              <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="text-6xl mb-4">{service.icon}</div>
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">{service.title}</h2>
+                <p class="text-lg text-gray-600 mb-6">{service.description}</p>
+                <ul class="space-y-3">
+                  {service.features.map((feature) => (
+                    <li class="flex items-start">
+                      <svg class="w-6 h-6 text-blue-700 ml-2 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                      </svg>
+                      <span class="text-gray-700">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-6">
+                  <a 
+                    href="/contact" 
+                    class="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors font-medium"
+                  >
+                    اطلب الخدمة الآن
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class={`bg-gradient-to-br ${
+                index === 0 ? 'from-blue-600 to-blue-800' :
+                index === 1 ? 'from-green-600 to-green-800' :
+                index === 2 ? 'from-orange-600 to-orange-800' :
+                'from-purple-600 to-purple-800'
+              } p-12 rounded-xl shadow-lg text-white h-full flex items-center justify-center`}>
+                <div class="text-center">
+                  <div class="text-8xl mb-4">{service.icon}</div>
+                  <h3 class="text-2xl font-bold">{service.title}</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <!-- Why Choose Us -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">لماذا تختار خدماتنا؟</h2>
+        <p class="text-xl text-gray-600">نضمن لك أفضل تجربة في البناء والصيانة</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="text-center p-6">
+          <div class="text-5xl mb-4">✅</div>
+          <h3 class="text-xl font-bold mb-2">ضمان الجودة</h3>
+          <p class="text-gray-600">نضمن جودة العمل لمدة تصل إلى 5 سنوات</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-5xl mb-4">👷</div>
+          <h3 class="text-xl font-bold mb-2">فريق محترف</h3>
+          <p class="text-gray-600">فريق عمل مدرب ومؤهل بأعلى المعايير</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-5xl mb-4">📋</div>
+          <h3 class="text-xl font-bold mb-2">تراخيص معتمدة</h3>
+          <p class="text-gray-600">جميع تراخيصنا معتمدة من الجهات الرسمية</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-5xl mb-4">💎</div>
+          <h3 class="text-xl font-bold mb-2">مواد عالية الجودة</h3>
+          <p class="text-gray-600">نستخدم أفضل المواد من موردين موثوقين</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-5xl mb-4">⏰</div>
+          <h3 class="text-xl font-bold mb-2">التزام بالمواعيد</h3>
+          <p class="text-gray-600">نلتزم بالجداول الزمنية المتفق عليها</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-5xl mb-4">🤝</div>
+          <h3 class="text-xl font-bold mb-2">دعم مستمر</h3>
+          <p class="text-gray-600">خدمة عملاء متاحة على مدار الساعة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="py-16 bg-blue-700 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">جاهز لبدء مشروعك؟</h2>
+      <p class="text-xl mb-8 text-blue-100">تواصل معنا الآن واحصل على استشارة مجانية</p>
+      <a 
+        href="/contact" 
+        class="inline-block bg-white text-blue-700 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors"
+      >
+        تواصل معنا الآن
+      </a>
+    </div>
+  </section>
+  
+  <Footer />
+</Layout>
